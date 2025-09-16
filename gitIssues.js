@@ -6,7 +6,10 @@ import { Octokit } from "octokit";
 configDotenv();
 
 const app=express();
-app.use(cors());
+app.use(cors({
+  origin: ["http://localhost:3000", "https://git-issues-frontend.vercel.app"],
+  methods: ["GET", "POST","PUT","PATCH"]
+}));
 app.use(express.json());
 
 const owner=process.env.owner;
@@ -74,6 +77,8 @@ app.get("/getIssues", async (req, res) => {
     res.status(500).json({ success: false, error: err.message });
   }
 });
+
+
 
 
 app.put("/updateIssue/:issue_number", async(req, res)=>{
